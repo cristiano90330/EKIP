@@ -11,7 +11,7 @@
 | [Java 配置](../knowledge-platform/src/main/resources/application.yml) · [生产配置](../knowledge-platform/src/main/resources/application-prod.yml) | Spring Boot 启动时加载。直接运行 Java 时用进程环境变量或启动参数覆盖。 |
 | [Vite 配置](../frontend/vite.config.ts) · [前端模拟开关](../frontend/src/config.ts) | 配置前端本机代理和模拟数据。`VITE_USE_MOCK` 由 Vite 启动或构建环境提供。 |
 | [`docker-compose.yml`](../docker-compose.yml) · [部署覆盖文件](../docker/README.md) | 声明服务构建、端口和变量转发。追踪和开发联调各有单独的覆盖文件。 |
-| `EKIP_RERANKER_MODEL_PATH` · `OLLAMA_MODELS` | 本机启动脚本读取的进程环境变量，分别指向重排权重和 Ollama 模型目录。路径参数与查找顺序见[日常演示](../README.md#本机日常演示)。 |
+| `EKIP_RERANKER_MODEL_PATH` · `OLLAMA_MODELS` | 本机启动脚本读取的进程环境变量，分别指向重排权重和 Ollama 模型目录。路径参数与查找顺序见[日常演示](../README.zh-CN.md#local-demo)。 |
 
 直接启动 Python 时，优先级为**进程环境变量 → `ai/.env` → 仓库根 `.env` → 代码默认值**。Compose 部署的转发清单在对应服务的 `environment` 段。
 

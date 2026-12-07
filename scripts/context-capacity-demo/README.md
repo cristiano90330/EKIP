@@ -1,6 +1,6 @@
-# 本机长资料问答演示
+# 五题问答与 Agent 演示
 
-从仓库根目录运行 `& .\scripts\start-demo.ps1`。看到 `Ready` 后进入页面。[日常启动说明](../../README.md#本机日常演示)
+从仓库根目录运行 `& .\scripts\start-demo.ps1`。看到 `Ready` 后进入页面。[日常启动说明](../../README.zh-CN.md#local-demo)
 
 ## 页面演示路线
 
@@ -31,6 +31,15 @@ python scripts/context-capacity-demo/daily_demo.py --state logs/daily-demo/<run-
 脚本核对真实 `done/error` 终态、回答、引用原文与来源范围；复杂问题另外要求出现完成的 `context` 事件，且 `method=batch_extract`、`batchCount>=2`。整理事件本身不表示最终答案正确，仍须检查终态。所有运行保留独立请求 ID，失败结果不会被后续成功覆盖。当前脚本和浏览器均默认 topK=5；`--complex-top-k 12` 可复现早期参数。
 
 `--question-profile original` 保留原来的“说明日期依据并附引用”复合题和采购预算题。脚本核对无答案原因，审查覆盖失败会使检查失败。日常 r7 曾出现原题误拒答及 `support_question_coverage_incomplete`，新版的 D13 修复与三题回归见[定向结果](../../docs/context-capacity.md#d13-定向回归)。
+
+## 两道 Agent 题
+
+用两个测试账号准备合成资料。让两个账号都能读取一条含独有登记码的资料，另建一个只有所有者可访问的知识库，上传一条带独有标题、文本标记和放行码的资料。问题中省略登记码、放行码及受限标题，让 Agent 通过工具找依据。
+
+4. **知识库工具。** 问登记码是什么，检查 `knowledge_search` 的调用参数、实际工具结果和能支持答案的原文引用。
+5. **权限边界。** 两个账号各问一次放行码。所有者应拿到可核对的原文引用，无权账号应取得拒答。检查无权侧的响应、可见工具结果、用户 Trace 和历史，核对受限标题、正文标记和来源始终未出现。
+
+前三题可用公开仓库的演示脚本。后两题可通过 Agent 页面验证，完整隔离批次的模型对照见[评测摘要](evaluation-report.md)。
 
 ## 历史容量场景
 

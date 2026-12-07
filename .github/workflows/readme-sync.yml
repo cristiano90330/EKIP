@@ -1,0 +1,32 @@
+name: README sync
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  readme-sync:
+    name: README language sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare README changes and verify language links
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.after }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" == pull_request ]]; then
+            BASE=$(git merge-base "$BASE" "$HEAD_SHA")
+          elif [[ ! "$BASE" =~ ^0+$ ]] && ! git cat-file -e "$BASE^{commit}"; then
+            git fetch --no-tags origin "$BASE"
+          fi
+          python3 scripts/check_readme_sync.py "$BASE" "$HEAD_SHA"

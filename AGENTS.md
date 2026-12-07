@@ -37,4 +37,6 @@ Java 源码从 [业务包](knowledge-platform/src/main/java/com/pony/knowledge/)
 
 优先选择相关模块的测试，入口见 [测试目录](tests/README.md)。只改文档时核对链接和差异。依赖探针、评测和实际部署先确认范围、环境和副作用。交付时说明源码改动、验证结果和未验收范围。
 
+修改根目录 [英文 README](README.md) 或 [中文 README](README.zh-CN.md) 时，在同一组改动中更新两份。逐项核对架构、命令、环境变量、功能状态和已知限制，保留顶部双向切换链接。两份共享[五题评测报告](scripts/context-capacity-demo/evaluation-report.md)中的数字和结论。GitHub Actions 的 `README language sync` 检查文件配对和切换链接，语义对齐由贡献者核对。
+
 使用手册和设计决策见[文档入口](docs/README.md)。

@@ -333,4 +333,4 @@ npm run build     # 产出 frontend/dist
 - 项目总览与全栈启动：[`../README.md`](../README.md)
 - 后端实现：[`../knowledge-platform/README.md`](../knowledge-platform/README.md)
 - AI 服务：[`../ai/README.md`](../ai/README.md)
-- [运行单元与调用关系](../README.md#架构设计)
+- [运行单元与调用关系](../README.zh-CN.md#architecture)
